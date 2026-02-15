@@ -1,0 +1,30 @@
+# Fine-Tuning Job Configuration
+# ==============================
+
+# Base model to fine-tune
+model: "open-mistral-7b"
+
+# Custom suffix for the fine-tuned model name (optional)
+suffix: null
+
+# Training hyperparameters
+hyperparameters:
+  training_steps: 10
+  learning_rate: 0.0001
+  warmup_fraction: 0.05
+
+# Dataset paths (relative to project root)
+data:
+  training_file: "data/examples/training.jsonl"
+  validation_file: "data/examples/validation.jsonl"
+
+# Job settings
+job:
+  auto_start: true
+  # Polling interval in seconds when monitoring job progress
+  poll_interval: 30
+  # Maximum time in seconds to wait for job completion (0 = no limit)
+  max_wait: 0
+
+# Whether to delete uploaded files after job completes
+cleanup_files_after: false
